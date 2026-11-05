@@ -98,7 +98,8 @@ header{grid-area:head;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;
 .track-choice:focus-visible{outline:2px solid var(--sand);outline-offset:1px}
 .track-choice-avatar{width:24px;height:24px;font-size:10px;box-shadow:0 0 0 1.5px var(--subject-color,var(--c1))}
 .track-choice-name{min-width:0;font-size:10.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.leaflet-tile-pane{filter:brightness(.92) sepia(.32) hue-rotate(-12deg) saturate(1.05);}
+/* Prereglage Chaud valide dans l’aperçu local ; uniquement les tuiles. */
+.leaflet-tile-pane{filter:brightness(.92) contrast(1) saturate(1.05) sepia(.32) hue-rotate(-12deg)}
 .leaflet-container{background:#14110E;font-family:var(--mono)}
 .leaflet-control-attribution{background:rgba(20,17,14,.7)!important;color:#80735C!important}
 .leaflet-control-attribution a{color:#B6A98F!important}
@@ -142,11 +143,6 @@ body.danger-far .danger-label{display:none}
 .danger-label{font-family:var(--mono);font-size:8.5px;letter-spacing:.04em;color:#E28368;white-space:nowrap;
   background:rgba(20,17,14,.72);border:1px dashed rgba(217,91,67,.55);border-radius:5px;padding:2px 7px;
   transform:translate(-50%,0);box-shadow:0 2px 8px rgba(0,0,0,.4)}
-/* Les tuiles d'Esri sont bien plus claires que celles de CARTO : sans ca le
-   fond vire au gris moyen et jure avec tout le reste. Le filtre ne porte que
-   sur le calque des tuiles — marqueurs, traces et autocollants gardent leurs
-   couleurs. */
-.leaflet-tile-pane{filter:brightness(.42) contrast(1.15) saturate(.8)}
 /* bulles photos partagées (Drive) — regroupées en piles quand trop proches */
 .lightbox{position:fixed;inset:0;z-index:2000;background:rgba(20,17,14,.93);
   display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px}
@@ -818,7 +814,7 @@ const HAS_SNAPSHOT = !!(TRACKS.chunks && TRACKS.chunks.length);
 // (jamais mis en cache) et, si un build plus recent est publie, on recharge une
 // seule fois. Sans reseau, depuis le disque, ou si quoi que ce soit echoue, on
 // ne fait rien.
-const BUILD = "ca77266b47bc";
+const BUILD = "547f27809c09";
 if(location.protocol!=='file:'){
   fetch(`version.json?t=${Date.now()}`,{cache:'no-store'})
     .then(r=>r.ok?r.json():null)

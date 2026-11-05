@@ -283,3 +283,10 @@ Gotchas learned the hard way:
   `firebase deploy --only firestore:rules`. The committed `.firebaserc` pins
   the project and `firebase.json` pins the rules file; never deploy Hosting
   from Firebase because the public site is hosted by GitHub Pages.
+
+### Basemap warm preset (2026-11-05)
+
+The site uses the approved warm preset on `.leaflet-tile-pane`: brightness
+0.92, contrast 1, saturation 1.05, sepia 0.32, hue -12deg (in that order).
+The old 0.42 brightness override is removed; base tiles and place labels
+share the filter, while markers and tracks keep their original colors.

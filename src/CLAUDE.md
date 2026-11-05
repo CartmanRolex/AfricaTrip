@@ -1238,3 +1238,10 @@ committed so a rebuild doesn't depend on the private sheet or Drive.
 To remove a photo permanently, delete it from the Drive folder AND from
 `gallery.json` + `photos/uploads/` (a sync re-adds any Drive file whose id
 is missing from `gallery.json`).
+
+### Basemap warm preset (2026-11-05)
+
+The site uses the approved warm preset on `.leaflet-tile-pane`: brightness
+0.92, contrast 1, saturation 1.05, sepia 0.32, hue -12deg (in that order).
+The old 0.42 brightness override is removed; base tiles and place labels
+share the filter, while markers and tracks keep their original colors.
