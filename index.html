@@ -221,7 +221,7 @@ body.danger-far .danger-label{display:none}
 
 /* Le lecteur. Grille photo | carte sur desktop, empilée sur mobile. */
 .diapo{position:fixed;inset:0;z-index:2200;background:#0C0A08;display:none;
-  grid-template-columns:1fr minmax(260px,32%);grid-template-rows:1fr auto}
+  grid-template-columns:minmax(0,1fr) minmax(260px,32%);grid-template-rows:minmax(0,1fr) auto}
 .diapo.open{display:grid}
 .diapo-scene{position:relative;overflow:hidden;min-height:0;min-width:0}
 /* LA PHOTO EST POSEE EN ABSOLU, PAS CENTREE DANS UNE GRILLE. `max-height:100%`
@@ -241,12 +241,13 @@ body.danger-far .danger-label{display:none}
 /* Le bandeau du bas : la légende ET les commandes. Une seule bande, pour que
    l'œil n'ait qu'un endroit où revenir entre deux photos. */
 .diapo-bas{grid-column:1/-1;display:flex;align-items:center;gap:12px;
-  padding:10px 14px;background:var(--panel);border-top:1px solid var(--line)}
+  height:58px;box-sizing:border-box;padding:0 14px;background:var(--panel);border-top:1px solid var(--line)}
 .diapo-cap{min-width:0;flex:1}
 .diapo-cap b{display:block;font-family:var(--display);font-size:15px;
   letter-spacing:.04em;color:var(--sand);white-space:nowrap;overflow:hidden;
   text-overflow:ellipsis}
-.diapo-cap span{font-family:var(--mono);font-size:11px;color:var(--sand-dim)}
+.diapo-cap span{display:block;font-family:var(--mono);font-size:11px;color:var(--sand-dim);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .diapo-cmd{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .diapo-cmd button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);
   background:var(--panel2);color:var(--sand);font-size:15px;cursor:pointer;
@@ -257,7 +258,10 @@ body.danger-far .danger-label{display:none}
   border-radius:9px;border:1px solid var(--line);background:var(--panel2);
   color:var(--sand-dim);cursor:pointer}
 .diapo-n{font-family:var(--mono);font-size:11px;color:var(--muted);
-  min-width:62px;text-align:right}
+  width:68px;flex:0 0 68px;text-align:right;font-variant-numeric:tabular-nums}
+.diapo-cmd a.diapo-dl{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--sand);display:grid;place-items:center;text-decoration:none}
+.diapo-cmd a.diapo-dl svg{width:16px;height:16px}
 /* La barre d'avancement du minuteur : elle dit qu'il reste du temps sur cette
    photo, et s'arrête net en pause. C'est ce qui évite de se demander si le
    diaporama tourne encore. */
@@ -272,10 +276,13 @@ body.danger-far .danger-label{display:none}
 .diapo-pt{border-radius:50%;border:2px solid var(--sand);background:rgba(239,231,214,.25)}
 .diapo-pt.estimee{border-style:dashed}
 @media (max-width:880px){
-  .diapo{grid-template-columns:1fr;grid-template-rows:1fr 30vh auto}
+  .diapo{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 30vh auto}
   .diapo-carte{border-left:0;border-top:1px solid var(--line)}
   .diapo-cap b{font-size:13px}
   .diapo-cmd select{display:none}
+  .diapo-bas{gap:8px;padding:0 10px}
+  .diapo-n{width:56px;flex-basis:56px}
+  .diapo-cmd{gap:4px}
 }
 .dl-sheet{position:fixed;inset:0;z-index:2100;background:var(--bg);
   display:none;flex-direction:column;padding:14px 14px 0}
@@ -785,6 +792,7 @@ span.fiche-face{display:block;overflow:hidden}
         <option value="8000">8 s</option>
         <option value="12000">12 s</option>
       </select>
+      <a class="diapo-dl" id="diapo-dl" download aria-label="Télécharger ce média en qualité d'origine" title="Télécharger"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg></a>
       <button type="button" class="diapo-x" id="diapo-x" aria-label="Fermer le diaporama">✕</button>
     </div>
   </div>
@@ -814,7 +822,7 @@ const HAS_SNAPSHOT = !!(TRACKS.chunks && TRACKS.chunks.length);
 // (jamais mis en cache) et, si un build plus recent est publie, on recharge une
 // seule fois. Sans reseau, depuis le disque, ou si quoi que ce soit echoue, on
 // ne fait rien.
-const BUILD = "547f27809c09";
+const BUILD = "aaae209bd101";
 if(location.protocol!=='file:'){
   fetch(`version.json?t=${Date.now()}`,{cache:'no-store'})
     .then(r=>r.ok?r.json():null)
@@ -3541,6 +3549,10 @@ function diapoMontrer(){
       {weekday:'long',day:'numeric',month:'long'}):'date inconnue')
     +(g.caption?' · '+g.caption:'');
   document.getElementById('diapo-n').textContent=`${DIAPO.i+1}/${DIAPO.list.length}`;
+  // Same original-quality download as the viewer's button.
+  const dl=document.getElementById('diapo-dl'),href=mediaDownload(g);
+  if(href){ dl.href=href; dl.setAttribute('download',nomFichierComplet(g)); dl.hidden=false; }
+  else{ dl.removeAttribute('href'); dl.hidden=true; }
   if(g.video){
     img.style.display='none'; vid.style.display='';
     vid.src=mediaDisplay(g.file,true);
@@ -3577,6 +3589,8 @@ document.getElementById('diapo-prev').onclick=()=>diapoPas(-1);
 document.getElementById('diapo-next').onclick=()=>diapoPas(1);
 document.getElementById('diapo-play').onclick=()=>diapoLecture(!DIAPO.play);
 document.getElementById('diapo-x').onclick=diapoFermer;
+// Downloading means this photo matters: stop on it instead of moving on.
+document.getElementById('diapo-dl').onclick=()=>{ if(DIAPO.play)diapoLecture(false); };
 document.getElementById('diapo-vitesse').onchange=e=>{
   DIAPO.vitesse=Number(e.target.value)||5000;
   const g=DIAPO.list[DIAPO.i];

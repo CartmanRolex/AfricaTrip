@@ -618,6 +618,18 @@ Key JS structures (all near the top of the script):
   **vidéo se regarde en entier** et c'est sa fin qui enchaîne, pas le minuteur.
   Flèches, espace, Échap ; la suivante est préchargée pendant qu'on regarde
   celle-ci.
+  **Les commandes ne bougent jamais d'une photo à l'autre** : le bandeau du bas
+  a une hauteur fixe (58 px), légende et date tiennent sur une ligne avec
+  ellipse, le compteur a une largeur fixe en chiffres tabulaires, et les
+  colonnes de la grille sont `minmax(0,1fr)` — avec un simple `1fr`, une
+  légende longue élargissait la colonne et poussait les flèches hors de
+  l'écran sur mobile (‹ › sautaient de 260 à 727 px d'une photo à l'autre).
+  Mesuré après correction : position du bouton › identique sur 25 photos, en
+  mobile comme en desktop. On peut donc avancer vite au doigt.
+  **Bouton télécharger dans le bandeau** (`#diapo-dl`), visible aussi sur
+  mobile : même `mediaDownload()` que la visionneuse, donc l'ORIGINAL tel que
+  stocké sur Cloudinary, nommé par `nomFichierComplet()`. Le toucher met le
+  diaporama en pause, pour rester sur la photo qu'on a voulu garder.
 - **BULK DOWNLOAD SHIPS ONE ZIP, NOT 212 DOWNLOADS** (`.dl-sheet`, `DL`,
   `dlLancer()`, `nouveauZip()`, entry point `.dl-open` in the panel). The first
   version downloaded each file separately; on iOS that opened a download prompt
