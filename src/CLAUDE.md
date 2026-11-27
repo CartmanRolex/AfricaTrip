@@ -1177,6 +1177,22 @@ règles Firestore**, qui rendent justement la date immuable côté client
 (`app/firestore.rules` : « url/auteur/date/type restent immuables »). C'est
 assumé : opération d'administration ponctuelle, périmètre volontairement étroit.
 
+### `fix_photo_dates.py`
+Pendant photo de `fix_video_dates.py` (même clé `.firestore-credentials.json`,
+aperçu par défaut, `--commit` pour écrire). **Règle du propriétaire : une photo
+qui a un vrai EXIF s'affiche à la date et à la position de son EXIF.** Lit
+`DateTimeOriginal`, `OffsetTimeOriginal` et le bloc GPS dans les 128 premiers
+Ko, et ne réécrit que `date`, `capturedAt` et, si la position diffère,
+`lat/lng/gps/manual/locationSource`. `date` est le jour LOCAL de la prise de
+vue (l'app le calculait en UTC : une photo de 00:11 à +01:00 tombait la veille).
+Passage du 2026-11-27 : 20 photos corrigées — 10 de Jehan datées du 18 août
+(heure d'envoi, EXIF non lu par l'envoi iPhone) remises aux 14-15, l'heure de
+secours « 12:00 » remplacée par la vraie sur celles de Gal ; toutes les
+positions EXIF étaient déjà respectées. 235 photos recompressées par l'app ont
+perdu leur EXIF et ne peuvent pas être vérifiées ; ~20 photos de Jehan datées
+exactement à leur heure d'envoi sont suspectes mais leur vraie date n'existe
+plus que sur son téléphone.
+
 ### `fetch_photos.py`
 Syncs the shared Drive photo folder onto the map (`--dry-run` to preview).
 Folder URL/ID in the git-ignored `.drive-folder` (same pattern as
