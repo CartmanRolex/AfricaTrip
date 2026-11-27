@@ -1192,6 +1192,14 @@ positions EXIF étaient déjà respectées. 235 photos recompressées par l'app 
 perdu leur EXIF et ne peuvent pas être vérifiées ; ~20 photos de Jehan datées
 exactement à leur heure d'envoi sont suspectes mais leur vraie date n'existe
 plus que sur son téléphone.
+Suite du 2026-11-27 : ces 11 médias de Jehan (14-15 août) gardaient la
+position déduite par l'app au moment de l'ENVOI (18 août), à 400-870 km du
+convoi. Repositionnés là où étaient les deux voitures à l'heure EXIF :
+interpolation entre deux points GPS de l'équipage, ou point le plus proche dans
+le temps quand les deux sont à plus d'une heure (nuit sans GPS, ~25 km près).
+Marqués `locationSource: "interpolated"`, donc affichés « position
+approximative ». Leçon : redater une photo à position déduite oblige à
+redéduire sa position.
 
 ### `fetch_photos.py`
 Syncs the shared Drive photo folder onto the map (`--dry-run` to preview).
