@@ -60,6 +60,15 @@ MARGE_H = 6
 # foulee, la date declaree est deja bonne, donc ne rien faire est correct.
 MARGE_TRANSCODE_MIN = 90
 
+# Fichiers dont la date INTERNE est fausse : l'appareil de Jehan ecrivait le
+# 10 juin pour des prises du 19 aout (meme heure, 70 jours d'ecart, confirme
+# par le proprietaire : Senegal ; le convoi est a Dakar a 12:08 puis au lieu
+# des prises a 18:57). Redatees a la main : ne JAMAIS les remettre au fichier.
+DATE_FICHIER_FAUSSE = {
+    "jehan-1781103679000-84096429",
+    "jehan-1781108941000-47428563",
+}
+
 AIDE_CLE = """\
 Cle de service absente ou inutilisable : {key}
 
@@ -160,6 +169,8 @@ def main():
 
     corrections, illisibles, deja_bon, transcodees = [], 0, 0, 0
     for doc_id, f in videos:
+        if doc_id in DATE_FICHIER_FAUSSE:
+            continue
         vraie = date_du_fichier(f.get("url"))
         if vraie is None:
             illisibles += 1

@@ -1200,6 +1200,12 @@ le temps quand les deux sont à plus d'une heure (nuit sans GPS, ~25 km près).
 Marqués `locationSource: "interpolated"`, donc affichés « position
 approximative ». Leçon : redater une photo à position déduite oblige à
 redéduire sa position.
+Huit médias de Jehan (6 photos, 2 vidéos) portaient le **10 juin** dans le
+fichier lui-même (`mvhd` des vidéos compris) : l'appareil avait la bonne heure
+mais un jour faux. Ce sont des prises du **19 août** près de Saly (Sénégal,
+confirmé par le propriétaire) — le 20 est exclu, le convoi était à 60 km aux
+heures des vidéos. Décalés de 70 jours tout rond ; `DATE_FICHIER_FAUSSE` dans
+`fix_video_dates.py` empêche de les « corriger » à nouveau vers le fichier.
 
 ### `fetch_photos.py`
 Syncs the shared Drive photo folder onto the map (`--dry-run` to preview).
